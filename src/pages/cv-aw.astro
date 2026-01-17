@@ -1,0 +1,20 @@
+---
+import Layout from "../layouts/BaseLayout.astro";
+import HeaderNav from "../components/HeaderNav.astro";
+---
+
+<Layout transition:persist>
+  <main class="p-2">
+    <HeaderNav links={[{ title: "Portfolio", path: "/portfolio-aw" }]} />
+    <section
+      id="hero-section"
+      class="mx-auto max-w-[1200px] pt-[10svh] h-[80svh]"
+    >
+      <article class="prose mx-auto pb-5">
+        <h1>CV</h1>
+        <p>Currently empty, check back later.</p>
+        <p>P.S. Not currently in the market anyway.</p>
+      </article>
+    </section>
+  </main>
+</Layout>

@@ -1,0 +1,6 @@
+
+const PALETTE = {
+  base:   { hex: '#361358', intensity: 1 },
+  plasma: { hex: '#cd71fe', intensity: 1.1 },
+  flare:  { hex: '#b73df0', intensity: 1.6 }
+};

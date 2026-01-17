@@ -1,0 +1,43 @@
+---
+import { Image } from "astro:assets";
+
+interface Props {
+  links: { title: string; path: string }[];
+}
+
+const { links } = Astro.props;
+---
+
+<header>
+  <nav class="flex py-2 px-6 justify-between">
+    <a href="/" class="flex items-center gap-4">
+      <Image
+        src="/xylar_logo_dark_glow.svg"
+        alt="Xylar Logo"
+        class="drop-shadow-glow-xs drop-shadow-violet-400"
+        width={25}
+        height={25}
+      />
+      <span class="font-mono text-xs drop-shadow-glow-lg drop-shadow-violet-400"
+        >Xylar • Space</span
+      >
+    </a>
+
+    <div class="flex items-center">
+      <div class="aspect-square h-[20px] w-[2px]">{/* Spacer */}</div>
+      {
+        links.map((link, linkIndex) => (
+          <>
+            <a
+              href={link.path}
+              class="text-xs font-mono font-semibold uppercase drop-shadow-glow-lg drop-shadow-violet-400"
+            >
+              {link.title}
+            </a>
+            {linkIndex < links.length - 1 && <span>·</span>}
+          </>
+        ))
+      }
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,70 @@
+---
+import Layout from "../layouts/BaseLayout.astro";
+import HeaderNav from "../components/HeaderNav.astro";
+import ProgressText from "../components/ProgressText.astro";
+
+const WEBSITE_BUILDER_LINKED_POST =
+  "https://www.linkedin.com/posts/ayush-w-xylar_nocode-webdesign-startuptools-ugcPost-7333772430827569152-OKDC?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAABqj5vwBpZUI41_IthNvmY7G54PV-43-FQ0";
+---
+
+<Layout transition:persist>
+  <main class="p-2">
+    <HeaderNav links={[{ title: "CV & Resume", path: "/cv-aw" }]} />
+    <section
+      id="hero-section"
+      class="mx-auto max-w-[1200px] pt-[10svh] h-[80svh]"
+    >
+      <article class="prose mx-auto pb-5">
+        <h1>
+          Hi, my name is <span class="underline decoration-dotted" title="Xylar"
+            >Ayush Wardhan</span
+          >.
+        </h1>
+        <ProgressText
+          class="my-1.5 tracking-widest text-xs drop-shadow-black drop-shadow-md"
+          progress={0.425}
+          text="I→⊤→⫪→⫙"
+        />
+        <p>
+          I'm a full-stack software-engineer working across product, cloud and
+          distributed systems. I currently work on multi-tenant healthcare
+          platforms serving hundreds of hospitals. Previously led end-to-end
+          development of a
+          <a
+            href={WEBSITE_BUILDER_LINKED_POST}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline"
+          >
+            high-performance no-code website-builder akin to Wix/Webflow</a
+          >
+        </p>
+        <p>
+          This portfolio is currently minimal and empty. I intend to fill this
+          with more details and projects I've developed throughout my career.
+        </p>
+        <p>
+          Lately been developing an IAC solution for <b>Single-command</b> deployment
+          of a fleet of microservices per environment with CI/CD included.
+        </p>
+        <div
+          class="py-2 flex items-center justify-end gap-2 text-sm uppercase font-mono semi-bold"
+        >
+          <a
+            href="https://github.com/xylarshayu"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline">GitHub</a
+          >
+          <span>•</span>
+          <a
+            href="https://www.linkedin.com/in/ayush-w-xylar/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline">LinkedIn</a
+          >
+        </div>
+      </article>
+    </section>
+  </main>
+</Layout>

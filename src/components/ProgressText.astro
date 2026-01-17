@@ -1,0 +1,51 @@
+---
+const { progress = 0, text = "", class: className } = Astro.props;
+---
+
+<div
+  class:list={["relative inline-block select-none", className]}
+  aria-label={text}
+>
+  <!-- Background Layer: Empty/Dark State -->
+  <span class="text-neutral-800 block">{text}</span>
+
+  <!-- Foreground Layer: Filled/Glowing State -->
+  <div
+    class="filled-container absolute top-0 left-0 h-full overflow-hidden"
+    data-progress={progress}
+  >
+    <span class="filled-text block whitespace-nowrap">{text}</span>
+  </div>
+</div>
+
+<style>
+  .filled-container {
+    /* Start at 0 width for animation */
+    width: 0%;
+    /* Smooth width transition */
+    transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .filled-text {
+    /* Theme color text */
+    color: hsl(var(--h), var(--s), var(--l-flare));
+
+    /* Halo Glow - only applies to this layer */
+    --tw-drop-shadow-color: hsl(var(--h), var(--s), var(--l-flare));
+    filter: drop-shadow(0 0 1px var(--tw-drop-shadow-color));
+  }
+</style>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const containers =
+      document.querySelectorAll<HTMLElement>(".filled-container");
+    containers.forEach((el) => {
+      const p = parseFloat(el.dataset.progress || "0");
+      // Delay slightly to ensure transition happens after mount
+      requestAnimationFrame(() => {
+        el.style.width = `${p * 100}%`;
+      });
+    });
+  });
+</script>

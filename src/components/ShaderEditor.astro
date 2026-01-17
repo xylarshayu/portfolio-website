@@ -1,0 +1,346 @@
+---
+
+---
+
+<div id="shader-editor" class="shader-editor-container">
+  <div class="header">
+    <h3>☀️ Sun Forge</h3>
+    <button id="toggle-editor">_</button>
+  </div>
+
+  <div class="controls">
+    <!-- Base -->
+    <div class="group">
+      <label>Deep Space (Base)</label>
+      <div class="row">
+        <input type="color" id="base-color" />
+        <input type="text" id="base-hex" class="hex-input" />
+      </div>
+      <div class="row">
+        <span>Intensity</span>
+        <input type="range" id="base-int" min="0" max="3" step="0.1" />
+        <span id="base-val">1.0</span>
+      </div>
+    </div>
+
+    <!-- Plasma -->
+    <div class="group">
+      <label>Plasma Flow</label>
+      <div class="row">
+        <input type="color" id="plasma-color" />
+        <input type="text" id="plasma-hex" class="hex-input" />
+      </div>
+      <div class="row">
+        <span>Intensity</span>
+        <input type="range" id="plasma-int" min="0" max="3" step="0.1" />
+        <span id="plasma-val">1.0</span>
+      </div>
+    </div>
+
+    <!-- Flare -->
+    <div class="group">
+      <label>Core Eruption (Flare)</label>
+      <div class="row">
+        <input type="color" id="flare-color" />
+        <input type="text" id="flare-hex" class="hex-input" />
+      </div>
+      <div class="row">
+        <span>Intensity</span>
+        <input type="range" id="flare-int" min="0" max="5" step="0.1" />
+        <span id="flare-val">1.0</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="copy-config">📋 Copy Config to Clipboard</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .shader-editor-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 280px;
+    background: rgba(10, 5, 20, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: #eee;
+    font-family: monospace;
+    z-index: 9999;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    /* Transition max-height for roll-up effect */
+    transition: max-height 0.3s ease-out;
+    max-height: 90vh; /* expanded state */
+    overflow: hidden;
+  }
+
+  .shader-editor-container.collapsed {
+    max-height: 45px; /* collapsed state (header only) */
+  }
+
+  .header {
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .header h3 {
+    margin: 0;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .header button {
+    background: none;
+    border: none;
+    color: #aaa;
+    cursor: pointer;
+  }
+
+  .controls {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .group label {
+    font-size: 11px;
+    color: #888;
+    text-transform: uppercase;
+  }
+
+  .row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  input[type="color"] {
+    -webkit-appearance: none;
+    border: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    padding: 0;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .hex-input {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-family: monospace;
+    width: 100%;
+    font-size: 12px;
+  }
+
+  input[type="range"] {
+    flex: 1;
+  }
+  span {
+    font-size: 11px;
+    color: #aaa;
+    min-width: 24px;
+    text-align: right;
+  }
+
+  .actions {
+    margin-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 16px;
+  }
+
+  button#copy-config {
+    width: 100%;
+    padding: 8px;
+    background: #4a1c85;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 12px;
+  }
+  button#copy-config:hover {
+    background: #6025ad;
+  }
+  button#copy-config:active {
+    transform: translateY(1px);
+  }
+</style>
+
+<script>
+  // Wait for the shader to be ready
+  window.addEventListener("load", () => {
+    // Check if the global update function exists
+    // @ts-ignore
+    if (!window.updateShaderPalette) {
+      console.warn(
+        "Shader Editor: window.updateShaderPalette not found. Ensure Layout.astro exposes it.",
+      );
+      return;
+    }
+
+    // Default state (try to read from Layout, otherwise fallback)
+    // @ts-ignore
+    const initial = window.initialShaderPalette || {
+      base: { hex: "#260D40", intensity: 1.0 },
+      plasma: { hex: "#CF5CFF", intensity: 1.1 },
+      flare: { hex: "#BF40FF", intensity: 1.6 },
+    };
+
+    const state = {
+      base: { ...initial.base },
+      plasma: { ...initial.plasma },
+      flare: { ...initial.flare },
+    };
+
+    const elements = {
+      base: {
+        color: "base-color",
+        hex: "base-hex",
+        int: "base-int",
+        val: "base-val",
+      },
+      plasma: {
+        color: "plasma-color",
+        hex: "plasma-hex",
+        int: "plasma-int",
+        val: "plasma-val",
+      },
+      flare: {
+        color: "flare-color",
+        hex: "flare-hex",
+        int: "flare-int",
+        val: "flare-val",
+      },
+    };
+
+    function updateUI() {
+      for (const [key, ids] of Object.entries(elements)) {
+        // @ts-ignore
+        const s = state[key];
+
+        const colorEl = document.getElementById(ids.color);
+        const hexEl = document.getElementById(ids.hex);
+        const intEl = document.getElementById(ids.int);
+        const valEl = document.getElementById(ids.val);
+
+        if (colorEl instanceof HTMLInputElement) colorEl.value = s.hex;
+        if (hexEl instanceof HTMLInputElement) hexEl.value = s.hex;
+        if (intEl instanceof HTMLInputElement) intEl.value = s.intensity;
+        if (valEl) valEl.innerText = s.intensity;
+      }
+    }
+
+    function sync() {
+      // @ts-ignore
+      if (window.updateShaderPalette) {
+        // @ts-ignore
+        window.updateShaderPalette(state);
+      }
+    }
+
+    // Bind listeners
+    for (const [key, ids] of Object.entries(elements)) {
+      const colorInput = document.getElementById(ids.color);
+      const hexInput = document.getElementById(ids.hex);
+      const intInput = document.getElementById(ids.int);
+
+      if (
+        colorInput instanceof HTMLInputElement &&
+        hexInput instanceof HTMLInputElement &&
+        intInput instanceof HTMLInputElement
+      ) {
+        // Color picker change
+        colorInput.addEventListener("input", (e) => {
+          const target = e.target;
+          if (target instanceof HTMLInputElement) {
+            // @ts-ignore
+            state[key].hex = target.value;
+            hexInput.value = target.value;
+            sync();
+          }
+        });
+
+        // Hex text change
+        hexInput.addEventListener("change", (e) => {
+          const target = e.target;
+          if (target instanceof HTMLInputElement) {
+            let val = target.value;
+            if (!val.startsWith("#")) val = "#" + val;
+            // Simple validation
+            if (/^#[0-9A-F]{6}$/i.test(val)) {
+              // @ts-ignore
+              state[key].hex = val;
+              colorInput.value = val;
+              sync();
+            }
+          }
+        });
+
+        // Intensity slide
+        intInput.addEventListener("input", (e) => {
+          const target = e.target;
+          if (target instanceof HTMLInputElement) {
+            const v = parseFloat(target.value);
+            // @ts-ignore
+            state[key].intensity = v;
+            // @ts-ignore
+            document.getElementById(ids.val).innerText = v;
+            sync();
+          }
+        });
+      }
+    }
+
+    // Copy Config
+    const copyBtn = document.getElementById("copy-config");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", () => {
+        const config = `
+const PALETTE = {
+  base:   { hex: '${state.base.hex}', intensity: ${state.base.intensity} },
+  plasma: { hex: '${state.plasma.hex}', intensity: ${state.plasma.intensity} },
+  flare:  { hex: '${state.flare.hex}', intensity: ${state.flare.intensity} }
+};`;
+        navigator.clipboard.writeText(config);
+        alert(
+          "Configuration copied to clipboard! Paste it into Layout.astro to save.",
+        );
+      });
+    }
+
+    // Toggle Logic
+    const container = document.getElementById("shader-editor");
+    const toggleBtn = document.getElementById("toggle-editor");
+
+    if (container && toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        const isCollapsed = container.classList.toggle("collapsed");
+        toggleBtn.innerText = isCollapsed ? "▲" : "_";
+      });
+    }
+
+    // Initialize UI
+    updateUI();
+    // Force one sync to make sure we start with these values (optional)
+    setTimeout(sync, 500);
+  });
+</script>

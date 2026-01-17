@@ -33,6 +33,9 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
+  // Ignore unsupported schemes (like chrome-extension://)
+  if (!url.protocol.startsWith('http')) return;
+
   // 1. Navigation Requests (HTML): Network First, fall back to Cache
   // This ensures the user always gets the latest content if online.
   if (event.request.mode === 'navigate') {

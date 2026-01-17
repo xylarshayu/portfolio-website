@@ -28,11 +28,11 @@
     @apply max-w-[65ch];
 
     h1 {
-      @apply font-mono uppercase text-sm font-semibold;
+      @apply font-mono uppercase text-sm font-bold;
     }
 
     p {
-      @apply my-1.5;
+      @apply my-2;
     }
   }
 }

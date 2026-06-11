@@ -3,8 +3,12 @@ import Layout from "../layouts/BaseLayout.astro";
 import HeaderNav from "../components/HeaderNav.astro";
 ---
 
-<Layout transition:persist>
-  <main class="p-2">
+<Layout
+  transition:persist
+  title="About — Xylar • Space"
+  description="Upon the anvil of tomorrow we must strike true. Why this era demands enduring, intentful, creative engineering."
+>
+  <main class="px-5 py-2 md:px-2">
     <HeaderNav links={[{ title: "Portfolio (A.W)", path: "/portfolio-aw" }]} />
     <section
       id="hero-section"
@@ -17,15 +21,15 @@ import HeaderNav from "../components/HeaderNav.astro";
         <p>
           It has never been a better time, nor a worse one, to be
           an engineer. There is a cluster of challenges so unique
-          and untenable, it demands innovation unseen of, yet it
+          and untenable, it demands innovation yet unseen, and it
           threatens our ability to survive to even see it.
         </p>
         <p>
           A systemic collapse of several fundamental pillars,
-          that were fragile to began with, is evident. Ecological,
-          sociological, societal and existential. This serves as
+          that were fragile to begin with, is evident. Ecological,
+          sociological, societal and existential. This serves as a
           multi-pronged ultimate threat, and yet also the ultimate
-          opportunity. 
+          opportunity.
         </p>
         <p>
           Enduring, intentful and creative system-design and

@@ -1,0 +1,26 @@
+---
+import Layout from "../layouts/BaseLayout.astro";
+import HeaderNav from "../components/HeaderNav.astro";
+---
+
+<Layout
+  transition:persist
+  title="404 — Xylar • Space"
+  description="This page has drifted beyond the charted stars."
+>
+  <main class="px-5 py-2 md:px-2">
+    <HeaderNav links={[{ title: "About", path: "/about" }]} />
+    <section
+      id="hero-section"
+      class="mx-auto max-w-[1200px] pt-[10svh] h-[80svh] flex flex-col justify-center items-center text-center"
+    >
+      <h1 class="text-sm font-mono font-bold uppercase">404 — Adrift</h1>
+      <p>This page has drifted beyond the charted stars.</p>
+      <a
+        href="/"
+        class="mt-4 px-4 py-4 text-xs font-mono font-bold uppercase underline decoration-dotted"
+        >Return home</a
+      >
+    </section>
+  </main>
+</Layout>

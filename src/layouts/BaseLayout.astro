@@ -3,15 +3,46 @@
 import "../styles/global.css";
 import ShaderEditor from "../components/ShaderEditor.astro";
 import { ClientRouter } from "astro:transitions";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Xylar • Space",
+  description = "Forging the era of tomorrow, within the stars. The personal site of Ayush Wardhan, full-stack software engineer.",
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageURL = new URL("/og.jpg", Astro.site);
 ---
 
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="canonical" href={canonicalURL} />
     <meta name="generator" content={Astro.generator} />
-    <title>Xylar Space</title>
+    <meta name="theme-color" content="#05000a" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Xylar Space" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
 
     <ClientRouter />
 
@@ -30,6 +61,20 @@ import { ClientRouter } from "astro:transitions";
         background: #05000a;
       }
 
+      /* Static stand-in for the shader, tuned near its average brightness.
+         Shown until the first WebGL frame is ready (then the canvas fades
+         in over it), and permanently if WebGL can't render at all. */
+      body {
+        background:
+          radial-gradient(
+            ellipse 80% 70% at 50% 45%,
+            hsl(266, 68%, 48%) 0%,
+            hsl(270, 68%, 30%) 55%,
+            #05000a 100%
+          )
+          fixed #05000a;
+      }
+
       #sun-canvas {
         position: fixed; /* FIXED: Stays on screen while body scrolls */
         inset: 0;
@@ -37,6 +82,14 @@ import { ClientRouter } from "astro:transitions";
         pointer-events: none;
         width: 100%;
         height: 100%;
+        /* Stay invisible until the first frame is drawn, then fade in,
+           so refreshes never flash the canvas's initial black buffer */
+        opacity: 0;
+        transition: opacity 0.4s ease-out;
+      }
+
+      #sun-canvas.is-live {
+        opacity: 1;
       }
 
       .vignette {
@@ -272,33 +325,78 @@ import { ClientRouter } from "astro:transitions";
                 gl.viewport(0, 0, canvas.width, canvas.height);
                 gl.uniform2f(uRes, canvas.width, canvas.height);
               }
+
+              // Mobile browsers fire resize when the URL bar collapses on
+              // scroll; rebuilding the canvas for those height-only blips
+              // causes jank. Only honor width changes and large height jumps
+              // (e.g. orientation change, keyboard).
+              let lastWidth = window.innerWidth;
+              let lastHeight = window.innerHeight;
+              function onResize() {
+                const widthChanged = window.innerWidth !== lastWidth;
+                const heightJumped =
+                  Math.abs(window.innerHeight - lastHeight) > 150;
+                if (!widthChanged && !heightJumped) return;
+                lastWidth = window.innerWidth;
+                lastHeight = window.innerHeight;
+                resize();
+                if (reducedMotion.matches) drawFrame();
+              }
               resize();
-              window.addEventListener("resize", resize);
+              window.addEventListener("resize", onResize);
 
               // ========= Animation =========
 
+              const FRAME_INTERVAL = 1000 / 30; // cap at ~30fps; invisible at this blur, halves GPU cost
+              const reducedMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)",
+              );
+
               let last = performance.now();
-              // Try to pick up time from previous session if possible, else 0
-              // Actually, resetting time is cleaner for shader flow unless we store state globally.
-              // Let's keep it simple for now: reset time or keep local
               let time = 0;
-              let animId;
+              let animId = null;
 
-              function frame(now) {
-                time += (now - last) * 0.001;
-                last = now;
-
+              function drawFrame() {
                 gl.uniform1f(uTime, time);
                 gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-                animId = requestAnimationFrame(frame);
               }
 
-              animId = requestAnimationFrame(frame);
+              function frame(now) {
+                animId = requestAnimationFrame(frame);
+                const delta = now - last;
+                if (delta < FRAME_INTERVAL) return;
+                last = now;
+                time += delta * 0.001;
+                drawFrame();
+              }
+
+              function applyMotionPreference() {
+                if (reducedMotion.matches) {
+                  // Render a single still of the star instead of animating
+                  if (animId !== null) cancelAnimationFrame(animId);
+                  animId = null;
+                  drawFrame();
+                } else if (animId === null) {
+                  last = performance.now();
+                  animId = requestAnimationFrame(frame);
+                }
+              }
+              reducedMotion.addEventListener("change", applyMotionPreference);
+              applyMotionPreference();
+
+              // First frame is ready — fade the canvas in over the static
+              // gradient instead of popping (or flashing black) on refresh
+              drawFrame();
+              canvas.classList.add("is-live");
 
               // Store cleanup function
               cleanupFn = () => {
-                cancelAnimationFrame(animId);
-                window.removeEventListener("resize", resize);
+                if (animId !== null) cancelAnimationFrame(animId);
+                window.removeEventListener("resize", onResize);
+                reducedMotion.removeEventListener(
+                  "change",
+                  applyMotionPreference,
+                );
               };
             }
           }

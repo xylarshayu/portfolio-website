@@ -4,7 +4,7 @@ import { Image } from "astro:assets";
 ---
 
 <Layout transition:persist>
-	<main class="p-2">
+	<main class="px-5 py-2 md:px-2">
 		<section
 			id="hero-section"
 			class="mx-auto max-w-[1200px] pt-[10svh] h-[80svh] relative flex flex-col justify-center items-center text-center"
@@ -12,37 +12,20 @@ import { Image } from "astro:assets";
 			<Image
 				src="/xylar_logo_dark_glow.svg"
 				alt="Xylar Logo"
-				class="mr-2"
 				width={30}
 				height={30}
 			/>
 			<h1 class="text-sm font-mono">Xylar • Space</h1>
 			<p>Forging the era of tomorrow, within the stars</p>
 			<div
-				class="flex flex-row justify-center gap-0.5 absolute bottom-6 left-0 right-0 mx-auto w-fit text-xs font-mono font-bold uppercase py-6"
+				class="flex flex-row justify-center items-center gap-0.5 absolute bottom-6 left-0 right-0 mx-auto w-fit text-xs font-mono font-bold uppercase py-2"
 			>
-				<a href="/about" class="px-2 md:px-4">About</a>
+				<a href="/about" class="px-2 md:px-4 py-4">About</a>
 				<span>·</span>
-				<a href="/portfolio-aw" class="px-2 md:px-4">Portfolio (A.W)</a>
+				<a href="/portfolio-aw" class="px-2 md:px-4 py-4">Portfolio (A.W)</a>
 				<span>·</span>
-				<a href="/cv-aw" class="px-2 md:px-4">CV (A.W)</a>
+				<a href="/cv-aw" class="px-2 md:px-4 py-4">CV (A.W)</a>
 			</div>
 		</section>
 	</main>
 </Layout>
-
-<style>
-	@keyframes subtle-bounce {
-		0%,
-		100% {
-			transform: translateY(0);
-		}
-		50% {
-			transform: translateY(5px);
-		}
-	}
-
-	.animate-subtle-bounce {
-		animation: subtle-bounce 2.5s ease-in-out infinite;
-	}
-</style>

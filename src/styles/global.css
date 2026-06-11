@@ -14,6 +14,7 @@
     line-height: 150%;
     letter-spacing: .05em;
     scrollbar-gutter: stable;
+    scrollbar-color: hsl(275, 30%, 25%) #05000a;
   }
 
   ::selection {
@@ -26,6 +27,15 @@
 @layer components {
   article.prose {
     @apply max-w-[65ch];
+
+    /* Readability halo: the shader's darker plasma drifts under the text
+       column over time; a faint light glow hugging the glyphs keeps black
+       text legible over dark patches while staying invisible over bright
+       ones — same glow language as the header nav. */
+    text-shadow:
+      0 0 5px hsla(275, 90%, 84%, 0.6),
+      0 0 16px hsla(278, 80%, 74%, 0.4),
+      0 0 36px hsla(280, 75%, 68%, 0.25);
 
     h1 {
       @apply font-mono uppercase text-sm font-bold;

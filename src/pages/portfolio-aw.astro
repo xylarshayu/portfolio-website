@@ -7,12 +7,16 @@ const WEBSITE_BUILDER_LINKED_POST =
   "https://www.linkedin.com/posts/ayush-w-xylar_nocode-webdesign-startuptools-ugcPost-7333772430827569152-OKDC?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAABqj5vwBpZUI41_IthNvmY7G54PV-43-FQ0";
 ---
 
-<Layout transition:persist>
-  <main class="p-2">
+<Layout
+  transition:persist
+  title="Portfolio — Xylar • Space"
+  description="Portfolio of Ayush Wardhan — full-stack software engineer working across product, cloud and distributed systems."
+>
+  <main class="px-5 py-2 md:px-2">
     <HeaderNav links={[{ title: "CV & Resume", path: "/cv-aw" }]} />
     <section
       id="hero-section"
-      class="mx-auto max-w-[1200px] pt-[10svh] h-[80svh]"
+      class="mx-auto max-w-[1200px] pt-[10svh] pb-[10svh] min-h-[80svh]"
     >
       <article class="prose mx-auto pb-5">
         <h1>
@@ -48,7 +52,7 @@ const WEBSITE_BUILDER_LINKED_POST =
           of a fleet of microservices per environment with CI/CD included.
         </p>
         <div
-          class="py-2 flex items-center justify-end gap-2 text-sm uppercase font-mono semi-bold"
+          class="py-2 flex items-center justify-end gap-2 text-sm uppercase font-mono font-semibold"
         >
           <a
             href="https://github.com/xylarshayu"

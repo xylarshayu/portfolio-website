@@ -12,6 +12,7 @@
 	},
 	"dependencies": {
 		"@astrojs/cloudflare": "^12.6.8",
+		"@astrojs/sitemap": "^3.7.3",
 		"@tailwindcss/vite": "^4.1.18",
 		"astro": "^5.16.8",
 		"tailwindcss": "^4.1.18"

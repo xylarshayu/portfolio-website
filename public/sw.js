@@ -1,9 +1,12 @@
-const CACHE_NAME = 'portfolio-v1';
+// Bump this version whenever cached assets change in a way the
+// hashed-filename strategy can't catch (e.g. sw.js itself, public/ files)
+const CACHE_NAME = 'portfolio-v2';
 
 // Assets to precache immediately
 const PRECACHE_ASSETS = [
   '/',
   '/favicon.svg',
+  '/manifest.webmanifest',
 ];
 
 self.addEventListener('install', (event) => {

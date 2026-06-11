@@ -1,0 +1,256 @@
+---
+// Design lab — unlinked playground for section concepts that extend the
+// site's language: minimal text on the star surface, mono uppercase,
+// per-glyph glow, light-violet flare accents. Not part of the nav.
+import Layout from "../layouts/BaseLayout.astro";
+import HeaderNav from "../components/HeaderNav.astro";
+import ProgressText from "../components/ProgressText.astro";
+
+const constellation = [
+  { x: 110, y: 290, year: "2023", name: "Healthcare platform", desc: "Multi-tenant systems for hundreds of hospitals" },
+  { x: 240, y: 130, year: "2024", name: "Website builder", desc: "No-code, high-performance, akin to Wix/Webflow" },
+  { x: 430, y: 230, year: "2025", name: "xylar.space", desc: "This site — text on the surface of a star" },
+  { x: 600, y: 110, year: "2026", name: "IAC fleet tool", desc: "One command, a fleet of microservices" },
+  { x: 720, y: 270, year: "?", name: "Next", desc: "Forging the era of tomorrow" },
+];
+
+const logEntries = [
+  { year: "2023", text: "Joined the healthcare platform team; first systems at hospital scale." },
+  { year: "2024", text: "Led end-to-end development of a no-code website builder." },
+  { year: "2025", text: "Launched xylar.space. Began the IAC fleet experiment." },
+  { year: "2026", text: "Single-command fleets, CI/CD included. In progress." },
+];
+---
+
+<Layout
+  transition:persist
+  title="Lab — Xylar • Space"
+  description="Design experiments for xylar.space."
+>
+  <main class="px-5 py-2 md:px-2">
+    <HeaderNav links={[{ title: "About", path: "/about" }]} />
+
+    <!-- Intro -->
+    <section class="mx-auto max-w-[1200px] pt-[10svh] pb-[6svh]">
+      <article class="prose mx-auto">
+        <h1>Design lab — section concepts</h1>
+        <p>
+          Three ways to grow this site without losing the almost-minimalism.
+          Same language throughout: text on the star, nothing else.
+        </p>
+      </article>
+    </section>
+
+    <!-- Concept 1: Constellation -->
+    <section class="mx-auto max-w-[1200px] pb-[8svh]">
+      <article class="prose mx-auto">
+        <h1>01 / Constellation</h1>
+        <p>
+          Work charted as stars. Hover a star to read it. Scales to any
+          number of projects without ever feeling like a grid of cards.
+        </p>
+      </article>
+      <svg
+        viewBox="0 0 820 380"
+        class="constellation mx-auto mt-6 w-full max-w-[820px]"
+        role="img"
+        aria-label="Career constellation: projects from 2023 to now charted as connected stars"
+      >
+        <!-- connecting lines -->
+        {
+          constellation.slice(0, -1).map((s, i) => (
+            <line
+              x1={s.x}
+              y1={s.y}
+              x2={constellation[i + 1].x}
+              y2={constellation[i + 1].y}
+              class="constellation-line"
+            />
+          ))
+        }
+        <!-- stars + labels -->
+        {
+          constellation.map((s) => (
+            <g class="star-group" tabindex="0">
+              <circle cx={s.x} cy={s.y} r="22" fill="transparent" />
+              <circle cx={s.x} cy={s.y} r="3" class="star-core" />
+              <circle cx={s.x} cy={s.y} r="8" class="star-halo" />
+              <text x={s.x} y={s.y - 18} text-anchor="middle" class="star-year">
+                {s.year}
+              </text>
+              <text x={s.x} y={s.y + 26} text-anchor="middle" class="star-name">
+                {s.name}
+              </text>
+              <text x={s.x} y={s.y + 42} text-anchor="middle" class="star-desc">
+                {s.desc}
+              </text>
+            </g>
+          ))
+        }
+      </svg>
+    </section>
+
+    <!-- Concept 2: Flight log -->
+    <section class="mx-auto max-w-[1200px] pb-[8svh]">
+      <article class="prose mx-auto">
+        <h1>02 / Flight log</h1>
+        <p>
+          A timeline as a thin beam of light. Reads top to bottom like a
+          ship's log; entries stay one line each.
+        </p>
+        <ol class="flight-log mt-6">
+          {
+            logEntries.map((entry) => (
+              <li>
+                <span class="log-year">{entry.year}</span>
+                <span>{entry.text}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </article>
+    </section>
+
+    <!-- Concept 3: Telemetry -->
+    <section class="mx-auto max-w-[1200px] pb-[14svh]">
+      <article class="prose mx-auto">
+        <h1>03 / Telemetry</h1>
+        <p>
+          Current work as instrument readouts — the ProgressText mechanic
+          from the portfolio page, extended into a status panel.
+        </p>
+        <dl class="telemetry mt-6">
+          <div>
+            <dt>IAC fleet tool</dt>
+            <dd><ProgressText progress={0.6} text="▸▸▸▸▸▸▸▸▸▸▸▸▸▸▸▸▸▸▸▸" /></dd>
+          </div>
+          <div>
+            <dt>Portfolio content</dt>
+            <dd><ProgressText progress={0.25} text="▸▸▸▸▸▸▸▸▸▸▸▸▸▸▸▸▸▸▸▸" /></dd>
+          </div>
+          <div>
+            <dt>The 22nd century</dt>
+            <dd><ProgressText progress={0.04} text="▸▸▸▸▸▸▸▸▸▸▸▸▸▸▸▸▸▸▸▸" /></dd>
+          </div>
+        </dl>
+      </article>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  /* ---- Constellation ---- */
+  .constellation-line {
+    stroke: hsla(275, 65%, 70%, 0.25);
+    stroke-width: 1;
+    stroke-dasharray: 3 5;
+  }
+
+  .star-core {
+    fill: hsl(var(--h), var(--s), var(--l-flare));
+    filter: drop-shadow(0 0 4px hsl(var(--h), var(--s), var(--l-flare)));
+    transition: r 0.3s ease;
+  }
+
+  .star-halo {
+    fill: hsla(275, 80%, 80%, 0.15);
+    transition: fill 0.3s ease;
+  }
+
+  .star-group {
+    cursor: default;
+    outline: none;
+  }
+
+  .star-year {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    fill: hsla(275, 60%, 85%, 0.8);
+    letter-spacing: 0.1em;
+  }
+
+  .star-name {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    fill: #05000a;
+    /* same per-glyph halo trick as prose, in SVG terms */
+    filter: drop-shadow(0 0 4px hsla(275, 85%, 82%, 0.9));
+  }
+
+  .star-desc {
+    font-size: 11px;
+    fill: #05000a;
+    filter: drop-shadow(0 0 4px hsla(275, 85%, 82%, 0.9));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .star-group:hover .star-desc,
+  .star-group:focus .star-desc {
+    opacity: 1;
+  }
+
+  .star-group:hover .star-halo,
+  .star-group:focus .star-halo {
+    fill: hsla(275, 85%, 80%, 0.4);
+  }
+
+  /* ---- Flight log ---- */
+  .flight-log {
+    position: relative;
+    padding-left: 1.75rem;
+    border-left: 1px solid hsla(275, 70%, 75%, 0.35);
+    box-shadow: -1px 0 6px hsla(275, 80%, 70%, 0.25);
+  }
+
+  .flight-log li {
+    position: relative;
+    margin: 1.1rem 0;
+  }
+
+  .flight-log li::before {
+    content: "";
+    position: absolute;
+    left: calc(-1.75rem - 2.5px);
+    top: 0.5em;
+    width: 5px;
+    height: 5px;
+    border-radius: 9999px;
+    background: hsl(var(--h), var(--s), var(--l-flare));
+    box-shadow: 0 0 6px hsl(var(--h), var(--s), var(--l-flare));
+  }
+
+  .log-year {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 0.1em;
+    margin-right: 0.75rem;
+  }
+
+  /* ---- Telemetry ---- */
+  .telemetry div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin: 0.6rem 0;
+  }
+
+  .telemetry dt {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+
+  .telemetry dd {
+    letter-spacing: 0.35em;
+    font-size: 0.75rem;
+  }
+</style>

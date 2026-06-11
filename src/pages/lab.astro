@@ -6,28 +6,35 @@ import Layout from "../layouts/BaseLayout.astro";
 import HeaderNav from "../components/HeaderNav.astro";
 import ProgressText from "../components/ProgressText.astro";
 
+// Tight cluster: the constellation reads as a single detailed, textured
+// patch on an otherwise plain page rather than a sparse spread
 const constellation = [
-  { x: 110, y: 290, year: "2023", name: "Healthcare platform", desc: "Multi-tenant systems for hundreds of hospitals" },
-  { x: 250, y: 150, year: "2024", name: "Website builder", desc: "No-code, high-performance, akin to Wix/Webflow" },
-  { x: 430, y: 230, year: "2025", name: "xylar.space", desc: "This site — text on the surface of a star" },
-  { x: 610, y: 120, year: "2026", name: "IAC fleet tool", desc: "One command, a fleet of microservices" },
-  { x: 730, y: 260, year: "?", name: "Next", desc: "Forging the era of tomorrow" },
+  { x: 90, y: 220, year: "2023", name: "Healthcare platform", desc: "Multi-tenant systems for hundreds of hospitals" },
+  { x: 168, y: 105, year: "2024", name: "Website builder", desc: "No-code, high-performance, akin to Wix/Webflow" },
+  { x: 252, y: 172, year: "2025", name: "xylar.space", desc: "This site — text on the surface of a star" },
+  { x: 338, y: 92, year: "2026", name: "IAC fleet tool", desc: "One command, a fleet of microservices" },
+  { x: 405, y: 192, year: "?", name: "Next", desc: "Forging the era of tomorrow" },
 ];
 
-// Decorative minor stars: unlabeled, varied size, a faint living field
-// behind the major points
+// Decorative minor stars: unlabeled texture, denser near the chain and
+// thinning toward the edges
 const minorStars = [
-  { x: 62, y: 84, r: 1.2 }, { x: 178, y: 58, r: 0.8 }, { x: 332, y: 92, r: 1.4 },
-  { x: 520, y: 62, r: 1.0 }, { x: 698, y: 72, r: 1.3 }, { x: 774, y: 152, r: 0.9 },
-  { x: 92, y: 182, r: 1.0 }, { x: 198, y: 244, r: 0.8 }, { x: 302, y: 328, r: 1.2 },
-  { x: 498, y: 318, r: 0.9 }, { x: 562, y: 204, r: 1.1 }, { x: 642, y: 332, r: 1.3 },
-  { x: 762, y: 330, r: 0.8 }, { x: 38, y: 258, r: 1.1 }, { x: 388, y: 44, r: 0.9 },
-];
-
-// Faint branch lines from major stars out to nearby minors, like
-// constellation filaments: [majorIndex, minorIndex]
-const filaments = [
-  [0, 6], [0, 13], [1, 1], [1, 2], [2, 10], [2, 8], [3, 3], [3, 4], [4, 5], [4, 12],
+  { x: 38, y: 60, r: 0.7 }, { x: 72, y: 118, r: 1.0 }, { x: 60, y: 178, r: 0.6 },
+  { x: 44, y: 248, r: 0.9 }, { x: 108, y: 64, r: 0.8 }, { x: 128, y: 152, r: 1.2 },
+  { x: 122, y: 262, r: 0.6 }, { x: 150, y: 210, r: 0.8 }, { x: 188, y: 48, r: 1.1 },
+  { x: 196, y: 150, r: 0.6 }, { x: 178, y: 256, r: 1.0 }, { x: 222, y: 92, r: 0.9 },
+  { x: 230, y: 232, r: 0.7 }, { x: 262, y: 52, r: 0.7 }, { x: 282, y: 128, r: 1.1 },
+  { x: 270, y: 262, r: 0.8 }, { x: 308, y: 162, r: 0.6 }, { x: 312, y: 48, r: 0.9 },
+  { x: 318, y: 238, r: 1.0 }, { x: 352, y: 142, r: 0.7 }, { x: 360, y: 256, r: 0.6 },
+  { x: 376, y: 58, r: 1.0 }, { x: 388, y: 120, r: 0.8 }, { x: 418, y: 76, r: 0.6 },
+  { x: 432, y: 146, r: 0.9 }, { x: 438, y: 240, r: 0.7 }, { x: 16, y: 140, r: 0.6 },
+  { x: 24, y: 204, r: 0.7 }, { x: 458, y: 188, r: 0.6 }, { x: 202, y: 196, r: 0.5 },
+  { x: 294, y: 208, r: 0.5 }, { x: 142, y: 86, r: 0.5 },
+  // dust layer — barely-there points that read as grain up close
+  { x: 86, y: 92, r: 0.4 }, { x: 158, y: 132, r: 0.4 }, { x: 214, y: 64, r: 0.4 },
+  { x: 246, y: 142, r: 0.4 }, { x: 286, y: 84, r: 0.4 }, { x: 330, y: 196, r: 0.4 },
+  { x: 366, y: 104, r: 0.4 }, { x: 398, y: 158, r: 0.4 }, { x: 96, y: 246, r: 0.4 },
+  { x: 254, y: 236, r: 0.4 }, { x: 342, y: 268, r: 0.4 }, { x: 54, y: 134, r: 0.4 },
 ];
 
 // Terse one-line log entries: even waypoint spacing depends on every
@@ -69,23 +76,11 @@ const logEntries = [
         </p>
       </article>
       <svg
-        viewBox="0 0 820 380"
-        class="constellation mx-auto mt-6 w-full max-w-[820px]"
+        viewBox="0 0 480 300"
+        class="constellation mx-auto mt-6 w-full max-w-[480px]"
         role="img"
         aria-label="Career constellation: projects from 2023 to now charted as connected stars"
       >
-        <!-- filament branches to minor stars (faintest layer) -->
-        {
-          filaments.map(([maj, min]) => (
-            <line
-              x1={constellation[maj].x}
-              y1={constellation[maj].y}
-              x2={minorStars[min].x}
-              y2={minorStars[min].y}
-              class="filament-line"
-            />
-          ))
-        }
         <!-- main chain -->
         {
           constellation.slice(0, -1).map((s, i) => (
@@ -182,11 +177,6 @@ const logEntries = [
     stroke: hsla(275, 70%, 78%, 0.38);
     stroke-width: 0.75;
     stroke-dasharray: 3 4;
-  }
-
-  .filament-line {
-    stroke: hsla(275, 65%, 78%, 0.16);
-    stroke-width: 0.5;
   }
 
   .minor-star {

@@ -174,21 +174,27 @@ const logEntries = [
 <style>
   /* ---- Constellation ---- */
   .constellation-line {
-    stroke: hsla(275, 70%, 78%, 0.38);
+    stroke: hsla(275, 75%, 82%, 0.55);
     stroke-width: 0.75;
     stroke-dasharray: 3 4;
   }
 
   .minor-star {
-    fill: hsla(275, 70%, 86%, 0.55);
-    filter: drop-shadow(0 0 2px hsla(275, 80%, 80%, 0.6));
+    /* neutral lavender; siblings drift cooler/warmer below, like
+       temperature variation in a real star field */
+    fill: hsla(275, 75%, 88%, 0.85);
+    filter: drop-shadow(0 0 2.5px hsla(275, 85%, 80%, 0.8));
     animation: twinkle 6s ease-in-out infinite;
   }
 
   .minor-star:nth-of-type(3n) {
+    fill: hsla(248, 80%, 86%, 0.8); /* cooler, blue-violet */
+    filter: drop-shadow(0 0 2.5px hsla(248, 85%, 78%, 0.75));
     animation-delay: -2s;
   }
-  .minor-star:nth-of-type(3n + 1) {
+  .minor-star:nth-of-type(4n + 1) {
+    fill: hsla(304, 80%, 86%, 0.8); /* warmer, magenta */
+    filter: drop-shadow(0 0 2.5px hsla(304, 85%, 78%, 0.75));
     animation-delay: -4s;
   }
 
@@ -209,12 +215,12 @@ const logEntries = [
   }
 
   .star-core {
-    fill: hsl(var(--h), var(--s), var(--l-flare));
-    filter: drop-shadow(0 0 3px hsl(var(--h), var(--s), var(--l-flare)));
+    fill: hsl(278, 95%, 88%);
+    filter: drop-shadow(0 0 4px hsl(var(--h), 90%, 75%));
   }
 
   .star-halo {
-    fill: hsla(275, 80%, 80%, 0.15);
+    fill: hsla(275, 85%, 82%, 0.25);
     transition: fill 0.3s ease;
   }
 
@@ -226,8 +232,9 @@ const logEntries = [
   .star-year {
     font-family: var(--font-mono);
     font-size: 7px;
-    fill: hsla(275, 60%, 85%, 0.75);
+    fill: hsla(275, 70%, 90%, 0.95);
     letter-spacing: 0.1em;
+    filter: drop-shadow(0 0 2px hsla(275, 70%, 50%, 0.6));
   }
 
   .star-name {
@@ -263,8 +270,25 @@ const logEntries = [
   .flight-log {
     position: relative;
     padding-left: 1.75rem;
-    border-left: 1px solid hsla(275, 70%, 75%, 0.35);
-    box-shadow: -1px 0 6px hsla(275, 80%, 70%, 0.25);
+  }
+
+  /* the beam: a thin line of light that dissolves at both ends, so it
+     reads as a glow connecting the waypoints rather than a page border */
+  .flight-log::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -0.5rem;
+    bottom: -0.5rem;
+    width: 1px;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      hsla(275, 75%, 80%, 0.45) 25%,
+      hsla(275, 75%, 80%, 0.45) 75%,
+      transparent
+    );
+    filter: drop-shadow(0 0 3px hsla(275, 80%, 72%, 0.5));
   }
 
   .flight-log li {

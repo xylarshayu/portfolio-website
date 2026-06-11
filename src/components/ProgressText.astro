@@ -4,15 +4,17 @@ const { progress = 0, text = "", class: className } = Astro.props;
 
 <div
   class:list={["relative inline-block select-none", className]}
+  role="img"
   aria-label={text}
 >
   <!-- Background Layer: Empty/Dark State -->
-  <span class="text-neutral-800 block">{text}</span>
+  <span class="text-neutral-800 block" aria-hidden="true">{text}</span>
 
   <!-- Foreground Layer: Filled/Glowing State -->
   <div
     class="filled-container absolute top-0 left-0 h-full overflow-hidden"
     data-progress={progress}
+    aria-hidden="true"
   >
     <span class="filled-text block whitespace-nowrap">{text}</span>
   </div>

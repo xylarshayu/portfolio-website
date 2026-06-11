@@ -45,6 +45,18 @@ const logEntries = [
   { year: "2025", text: "Launched xylar.space. Began the IAC fleet experiment." },
   { year: "2026", text: "Single-command fleets, CI/CD included. In progress." },
 ];
+
+// Spectrograph divider: emission-line ticks along a dissolving rule.
+// pos is % across the line; temperature classes match the star field.
+const spectrumTicks = [
+  { pos: 8, h: 5, temp: "cool" }, { pos: 21, h: 3, temp: "warm" },
+  { pos: 34, h: 6, temp: "neutral" }, { pos: 42, h: 3, temp: "cool" },
+  { pos: 55, h: 4, temp: "warm" }, { pos: 67, h: 6, temp: "neutral" },
+  { pos: 78, h: 3, temp: "cool" }, { pos: 91, h: 5, temp: "warm" },
+];
+
+const transmissionText =
+  "Built to outlast trends: text on the surface of a star, nothing else. New transmissions only when there is something worth saying.";
 ---
 
 <Layout
@@ -60,8 +72,10 @@ const logEntries = [
       <article class="prose mx-auto">
         <h1>Design lab — section concepts</h1>
         <p>
-          Three ways to grow this site without losing the almost-minimalism.
+          Ways to grow this site without losing the almost-minimalism.
           Same language throughout: text on the star, nothing else.
+          Section breaks below are themselves a concept — spectrograph
+          dividers, emission lines from the star.
         </p>
       </article>
     </section>
@@ -121,6 +135,12 @@ const logEntries = [
       </svg>
     </section>
 
+    <div class="spectrum mx-auto mb-[8svh]" aria-hidden="true">
+      {spectrumTicks.map((t) => (
+        <span class="spectrum-tick" data-temp={t.temp} style={`left: ${t.pos}%; height: ${t.h}px;`}></span>
+      ))}
+    </div>
+
     <!-- Concept 2: Flight log -->
     <section class="mx-auto max-w-[1200px] pb-[8svh]">
       <article class="prose mx-auto">
@@ -144,8 +164,14 @@ const logEntries = [
       </article>
     </section>
 
+    <div class="spectrum mx-auto mb-[8svh]" aria-hidden="true">
+      {spectrumTicks.map((t) => (
+        <span class="spectrum-tick" data-temp={t.temp} style={`left: ${t.pos}%; height: ${t.h}px;`}></span>
+      ))}
+    </div>
+
     <!-- Concept 3: Telemetry -->
-    <section class="mx-auto max-w-[1200px] pb-[14svh]">
+    <section class="mx-auto max-w-[1200px] pb-[8svh]">
       <article class="prose mx-auto">
         <h1>03 / Telemetry</h1>
         <p>
@@ -168,7 +194,59 @@ const logEntries = [
         </dl>
       </article>
     </section>
+
+    <div class="spectrum mx-auto mb-[8svh]" aria-hidden="true">
+      {spectrumTicks.map((t) => (
+        <span class="spectrum-tick" data-temp={t.temp} style={`left: ${t.pos}%; height: ${t.h}px;`}></span>
+      ))}
+    </div>
+
+    <!-- Concept 4: Transmission -->
+    <section class="mx-auto max-w-[1200px] pb-[8svh]">
+      <article class="prose mx-auto">
+        <h1>04 / Transmission</h1>
+        <p>
+          Short messages that type themselves in when they enter view —
+          a home for "now" notes or occasional thoughts. Static under
+          reduced motion.
+        </p>
+        <div class="transmission mt-6">
+          <div class="tx-meta">RX · 2026.06.12 · SIGNAL OK</div>
+          <p class="tx-text" data-message={transmissionText}>
+            {transmissionText}
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Concept 5: Comet -->
+    <section class="mx-auto max-w-[1200px] pb-[8svh]">
+      <article class="prose mx-auto">
+        <h1>05 / Comet</h1>
+        <p>
+          Every twenty seconds or so, a faint streak crosses the
+          background — site-wide, rare enough to be a secret. Stay on
+          this page a moment and watch the sky. Disabled under reduced
+          motion.
+        </p>
+      </article>
+    </section>
+
+    <!-- Concept 6: Palette drift -->
+    <section class="mx-auto max-w-[1200px] pb-[14svh]">
+      <article class="prose mx-auto">
+        <h1>06 / Palette drift</h1>
+        <p>
+          The background is listening: as you scroll this page, the
+          star's plasma cools a few degrees toward deep-space blue, and
+          warms again on the way back up. Same shader, drifting palette —
+          the whole page becomes one slow gradient of mood.
+        </p>
+      </article>
+    </section>
   </main>
+
+  <div id="comet" aria-hidden="true"></div>
 </Layout>
 
 <style>
@@ -348,4 +426,212 @@ const logEntries = [
     letter-spacing: 0.35em;
     font-size: 0.75rem;
   }
+
+  /* ---- Spectrograph divider ---- */
+  .spectrum {
+    position: relative;
+    max-width: 28rem;
+    height: 9px;
+  }
+
+  .spectrum::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 4px;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      hsla(275, 70%, 80%, 0.3) 20%,
+      hsla(275, 70%, 80%, 0.3) 80%,
+      transparent
+    );
+  }
+
+  .spectrum-tick {
+    position: absolute;
+    bottom: 0;
+    width: 1px;
+    background: hsla(275, 75%, 84%, 0.5);
+  }
+
+  .spectrum-tick[data-temp="cool"] {
+    background: hsla(248, 80%, 84%, 0.45);
+  }
+
+  .spectrum-tick[data-temp="warm"] {
+    background: hsla(304, 80%, 84%, 0.45);
+  }
+
+  /* ---- Transmission ---- */
+  .tx-meta {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: bold;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: hsla(275, 60%, 88%, 0.85);
+    filter: drop-shadow(0 0 2px hsla(275, 70%, 50%, 0.6));
+    margin-bottom: 0.4rem;
+  }
+
+  .tx-text::after {
+    content: "▍";
+    font-size: 0.85em;
+    color: hsl(var(--h), var(--s), var(--l-flare));
+    animation: tx-blink 1s steps(2) infinite;
+  }
+
+  .tx-text.tx-done::after {
+    content: "";
+  }
+
+  @keyframes tx-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  /* ---- Comet ---- */
+  #comet {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 110px;
+    height: 1.5px;
+    pointer-events: none;
+    z-index: 5; /* above the canvas, below the vignette: comets dim near the edges */
+    opacity: 0;
+    background: linear-gradient(
+      to right,
+      transparent,
+      hsla(275, 80%, 88%, 0.5) 70%,
+      hsla(280, 95%, 95%, 0.95)
+    );
+    border-radius: 9999px;
+    filter: drop-shadow(0 0 3px hsla(278, 90%, 85%, 0.8));
+  }
 </style>
+
+<script>
+  // shader hooks + demo state live on window (set up in BaseLayout)
+  const win = window as typeof window & {
+    cometInterval?: ReturnType<typeof setInterval>;
+    paletteDriftCleanup?: () => void;
+    updateShaderPalette?: (config: Record<string, { hex: string; intensity: number }>) => void;
+    initialShaderPalette?: Record<string, { hex: string; intensity: number }>;
+  };
+
+  document.addEventListener("astro:page-load", () => {
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    // ---- Transmission: type in when scrolled into view ----
+    const tx = document.querySelector<HTMLElement>(".tx-text");
+    if (tx && !reducedMotion && !tx.classList.contains("tx-done")) {
+      const message = tx.dataset.message || tx.textContent || "";
+      tx.textContent = "";
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (!entries[0].isIntersecting) return;
+          observer.disconnect();
+          let i = 0;
+          const tick = () => {
+            // a few chars per frame ≈ teletype pace without being slow
+            i = Math.min(i + 2, message.length);
+            tx.textContent = message.slice(0, i);
+            if (i < message.length) setTimeout(tick, 24);
+            else tx.classList.add("tx-done");
+          };
+          tick();
+        },
+        { threshold: 0.6 },
+      );
+      observer.observe(tx);
+    } else if (tx) {
+      tx.classList.add("tx-done");
+    }
+
+    // ---- Comet: rare streak across the sky ----
+    const comet = document.getElementById("comet");
+    if (comet && !reducedMotion && !win.cometInterval) {
+      const fly = () => {
+        if (!document.getElementById("comet")) return;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const fromLeft = Math.random() > 0.5;
+        const y0 = h * (0.05 + Math.random() * 0.4);
+        const drop = h * (0.15 + Math.random() * 0.25);
+        const x0 = fromLeft ? -120 : w + 120;
+        const x1 = fromLeft ? w + 120 : -120;
+        const angle =
+          (Math.atan2(drop, x1 - x0) * 180) / Math.PI;
+        comet.animate(
+          [
+            { transform: `translate(${x0}px, ${y0}px) rotate(${angle}deg)`, opacity: 0 },
+            { opacity: 0.9, offset: 0.15 },
+            { opacity: 0.9, offset: 0.8 },
+            { transform: `translate(${x1}px, ${y0 + drop}px) rotate(${angle}deg)`, opacity: 0 },
+          ],
+          { duration: 1400 + Math.random() * 600, easing: "ease-out" },
+        );
+      };
+      // first one quickly so the lab demo doesn't keep anyone waiting
+      setTimeout(fly, 3000);
+      win.cometInterval = setInterval(fly, 18000 + Math.random() * 8000);
+    }
+
+    // ---- Palette drift: plasma cools toward blue as you scroll ----
+    if (win.paletteDriftCleanup) win.paletteDriftCleanup();
+    const driftMarker = document.querySelector(".transmission");
+    if (driftMarker && win.updateShaderPalette && win.initialShaderPalette && !reducedMotion) {
+      const base = JSON.parse(JSON.stringify(win.initialShaderPalette));
+
+      const shiftHue = (hex: string, deg: number) => {
+        const n = parseInt(hex.slice(1), 16);
+        let [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => v / 255);
+        const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+        const l = (max + min) / 2;
+        const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+        let hDeg = 0;
+        if (d !== 0) {
+          if (max === r) hDeg = 60 * (((g - b) / d) % 6);
+          else if (max === g) hDeg = 60 * ((b - r) / d + 2);
+          else hDeg = 60 * ((r - g) / d + 4);
+        }
+        hDeg = (hDeg + deg + 360) % 360;
+        const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs(((hDeg / 60) % 2) - 1)), m = l - c / 2;
+        const [r1, g1, b1] =
+          hDeg < 60 ? [c, x, 0] : hDeg < 120 ? [x, c, 0] : hDeg < 180 ? [0, c, x] :
+          hDeg < 240 ? [0, x, c] : hDeg < 300 ? [x, 0, c] : [c, 0, x];
+        const toHex = (v: number) => Math.round((v + m) * 255).toString(16).padStart(2, "0");
+        return `#${toHex(r1)}${toHex(g1)}${toHex(b1)}`;
+      };
+
+      let raf = 0;
+      const onScroll = () => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          const t = max > 0 ? window.scrollY / max : 0;
+          const deg = -15 * t; // cool toward blue — felt, not announced
+          win.updateShaderPalette({
+            base: { hex: shiftHue(base.base.hex, deg), intensity: base.base.intensity },
+            plasma: { hex: shiftHue(base.plasma.hex, deg), intensity: base.plasma.intensity },
+            flare: { hex: shiftHue(base.flare.hex, deg), intensity: base.flare.intensity },
+          });
+        });
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      win.paletteDriftCleanup = () => {
+        window.removeEventListener("scroll", onScroll);
+        if (win.updateShaderPalette) win.updateShaderPalette(base);
+        win.paletteDriftCleanup = undefined;
+      };
+    }
+  });
+</script>

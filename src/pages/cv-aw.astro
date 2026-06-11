@@ -3,12 +3,16 @@ import Layout from "../layouts/BaseLayout.astro";
 import HeaderNav from "../components/HeaderNav.astro";
 ---
 
-<Layout transition:persist>
-  <main class="p-2">
+<Layout
+  transition:persist
+  title="CV — Xylar • Space"
+  description="CV & resume of Ayush Wardhan, full-stack software engineer."
+>
+  <main class="px-5 py-2 md:px-2">
     <HeaderNav links={[{ title: "Portfolio", path: "/portfolio-aw" }]} />
     <section
       id="hero-section"
-      class="mx-auto max-w-[1200px] pt-[10svh] h-[80svh]"
+      class="mx-auto max-w-[1200px] pt-[10svh] pb-[10svh] min-h-[80svh]"
     >
       <article class="prose mx-auto pb-5">
         <h1>CV</h1>

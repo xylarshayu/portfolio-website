@@ -1,0 +1,65 @@
+---
+import Layout from "./BaseLayout.astro";
+import HeaderNav from "../components/HeaderNav.astro";
+import { articles, projectById } from "../data/ledger";
+
+interface Props {
+  slug: string;
+  dek: string;
+}
+
+const { slug, dek } = Astro.props;
+const article = articles.find((item) => item.slug === slug);
+
+if (!article) {
+  throw new Error(`Unknown ledger article: ${slug}`);
+}
+
+const relatedProjects = article.projectIds.flatMap((id) => {
+  const project = projectById.get(id);
+  return project ? [project] : [];
+});
+const label = [article.status, ...relatedProjects.map((project) => project.name)].join(" / ");
+---
+
+<Layout
+  transition:persist
+  title={`${article.title} — By Xylar`}
+  description={article.summary}
+  noindex={article.status === "Draft"}
+>
+  <main class="page">
+    <HeaderNav links={[{ title: "By Xylar", path: "/by-xylar" }, { title: "Writing", path: "/writing" }]} />
+    <article class="writing-article">
+      <header>
+        <p class="label">{label}</p>
+        <h1>{article.title}</h1>
+        <p class="dek">{dek}</p>
+      </header>
+      <slot />
+      <footer>
+        <a href="/writing">← All writing</a>
+        {relatedProjects.map((project) => (
+          <a href={`/by-xylar#${project.id}`}>{project.name} →</a>
+        ))}
+        <a href="/by-xylar">View ledger →</a>
+      </footer>
+    </article>
+  </main>
+</Layout>
+
+<style>
+  .page { min-height: 100svh; padding: 0 1.25rem 12svh; }
+  .writing-article { width: min(100%, 42rem); margin: 0 auto; padding-top: 11svh; line-height: 1.75; text-shadow: 0 0 5px hsla(275, 90%, 84%, .6), 0 0 16px hsla(278, 80%, 74%, .4), 0 0 36px hsla(280, 75%, 68%, .25); }
+  header { margin-bottom: 3rem; }
+  .label, footer { font: 700 .7rem/1.4 monospace; letter-spacing: .13em; text-transform: uppercase; }
+  .label { margin-bottom: 1rem; opacity: .68; }
+  h1 { max-width: 19ch; font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.05; letter-spacing: -.035em; }
+  .dek { max-width: 34rem; margin-top: 1.2rem; font-size: 1.08rem; }
+  .writing-article :global(> p) { margin: 1rem 0; }
+  .writing-article :global(> h2) { margin-top: 2.5rem; font: 700 .78rem/1.4 monospace; letter-spacing: .12em; text-transform: uppercase; }
+  .writing-article :global(a) { text-decoration: underline; text-underline-offset: .22em; }
+  .writing-article :global(a:focus-visible) { outline: 2px solid hsl(275, 90%, 88%); outline-offset: 4px; }
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 1.5rem; margin-top: 4rem; padding-top: 1.25rem; border-top: 1px solid hsla(275, 75%, 88%, .2); }
+  @media (max-width: 30rem) { footer { align-items: flex-start; flex-direction: column; } }
+</style>

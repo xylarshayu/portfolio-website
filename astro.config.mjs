@@ -6,6 +6,11 @@ import cloudflare from '@astrojs/cloudflare';
 import tailwindcss from '@tailwindcss/vite';
 
 import sitemap from '@astrojs/sitemap';
+import { articles } from './src/data/ledger.ts';
+
+const draftArticlePaths = new Set(
+  articles.filter((article) => article.status === 'Draft').map((article) => `/writing/${article.slug}`),
+);
 
 // https://astro.build/config
 export default defineConfig({
@@ -13,7 +18,10 @@ export default defineConfig({
 
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/404'),
+      filter: (page) => {
+        const pathname = new URL(page).pathname.replace(/\/$/, '');
+        return pathname !== '/404' && !draftArticlePaths.has(pathname);
+      },
     }),
   ],
 

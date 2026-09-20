@@ -1,0 +1,43 @@
+---
+import Layout from "../../layouts/BaseLayout.astro";
+import HeaderNav from "../../components/HeaderNav.astro";
+import { articles, projectById } from "../../data/ledger";
+---
+
+<Layout transition:persist title="Writing — By Xylar" description="Notes on projects and experiments by Xylar.">
+  <main class="page">
+    <HeaderNav links={[{ title: "By Xylar", path: "/by-xylar" }, { title: "About", path: "/about" }]} />
+    <article>
+      <header>
+        <p class="label">By Xylar / Writing</p>
+        <h1>Writing</h1>
+        <p>Notes attached to work, plus a few experiments still in motion.</p>
+      </header>
+      <ol>
+        {articles.map((item) => {
+          const relatedProjects = item.projectIds.flatMap((id) => {
+            const project = projectById.get(id);
+            return project ? [project] : [];
+          });
+          return <li>
+            <div class="meta">
+              <span>{item.status}</span>
+              {relatedProjects.length > 0 && <span>{relatedProjects.map((project) => project.name).join(" · ")}</span>}
+            </div>
+            <h2><a href={`/writing/${item.slug}`}>{item.title}</a></h2>
+            <p>{item.summary}</p>
+          </li>;
+        })}
+      </ol>
+      <a class="back" href="/by-xylar">← Back to the ledger</a>
+    </article>
+  </main>
+</Layout>
+
+<style>
+  .page { min-height:100svh; padding:0 1.25rem 12svh; } article { width:min(100%, 42rem); margin:0 auto; padding-top:12svh; text-shadow:0 0 5px hsla(275,90%,84%,.6),0 0 16px hsla(278,80%,74%,.4),0 0 36px hsla(280,75%,68%,.25); }
+  header { max-width:36rem; margin-bottom:4rem; } .label,.meta,.back { font:700 .7rem/1.4 monospace; letter-spacing:.13em; text-transform:uppercase; } .label { opacity:.7; margin-bottom:1rem; }
+  h1 { font-size:clamp(2rem,7vw,3.5rem); line-height:1; letter-spacing:-.03em; } header>p:last-child { margin-top:1.2rem; line-height:1.65; }
+  ol { list-style:none; margin:0; padding:0; } li { padding:1.4rem 0 1.7rem; border-top:1px solid hsla(275,75%,88%,.2); } .meta { display:flex; gap:1rem; justify-content:space-between; opacity:.65; } h2 { margin-top:.65rem; font-size:1.2rem; line-height:1.35; } li p { margin-top:.55rem; line-height:1.65; }
+  .back { display:inline-block; margin-top:3rem; } a { text-underline-offset:.22em; } a:hover { text-decoration:underline; } a:focus-visible { outline:2px solid hsl(275,90%,88%); outline-offset:4px; }
+</style>

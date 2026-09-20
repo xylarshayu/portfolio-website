@@ -1,0 +1,104 @@
+---
+import Layout from "../layouts/BaseLayout.astro";
+import HeaderNav from "../components/HeaderNav.astro";
+import { articles, projectById, projects } from "../data/ledger";
+---
+
+<Layout
+  transition:persist
+  title="By Xylar — Xylar • Space"
+  description="A ledger of projects and writing by Xylar."
+>
+  <main class="ledger-shell">
+    <HeaderNav links={[{ title: "Writing", path: "/writing" }, { title: "About", path: "/about" }]} />
+
+    <div class="ledger">
+      <header class="intro">
+        <p class="eyebrow">By Xylar / Ledger</p>
+        <h1>By Xylar</h1>
+        <p>
+          A small record of projects and the writing around them. Entries link
+          the thing made to the thinking that shaped it.
+        </p>
+      </header>
+
+      <div class="spectrum" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+      <section aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Projects</h2>
+        <ol class="entries">
+          {projects.map((project) => (
+            <li id={project.id}>
+              <div class="entry-meta"><span>Project</span><span>{project.status}</span></div>
+              <h3>{project.name}</h3>
+              <p>{project.summary}</p>
+              <div class="entry-links">
+                {articles.filter((article) => article.projectIds.includes(project.id)).map((article) => (
+                  <a href={`/writing/${article.slug}`}>Read: {article.title} <span aria-hidden="true">↗</span></a>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <div class="spectrum" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+      <section aria-labelledby="writing-heading">
+        <div class="section-heading">
+          <h2 id="writing-heading">Writing</h2>
+          <a href="/writing">All writing</a>
+        </div>
+        <ol class="entries">
+          {articles.map((article) => {
+            const relatedProjects = article.projectIds.flatMap((id) => {
+              const project = projectById.get(id);
+              return project ? [project] : [];
+            });
+            return (
+              <li>
+                <div class="entry-meta"><span>Article</span><span>{article.status}</span></div>
+                <h3><a href={`/writing/${article.slug}`}>{article.title}</a></h3>
+                <p>{article.summary}</p>
+                {relatedProjects.length > 0 && (
+                  <div class="project-refs">
+                    {relatedProjects.map((project) => (
+                      <a class="project-ref" href={`/by-xylar#${project.id}`}>References {project.name}</a>
+                    ))}
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .ledger-shell { min-height: 100svh; padding: 0 1.25rem 12svh; }
+  .ledger { width: min(100%, 42rem); margin: 0 auto; padding-top: 12svh; text-shadow: 0 0 5px hsla(275, 90%, 84%, .6), 0 0 16px hsla(278, 80%, 74%, .4), 0 0 36px hsla(280, 75%, 68%, .25); }
+  .intro { max-width: 38rem; }
+  .eyebrow, h2, .entry-meta, .project-ref, .section-heading > a { font: 700 .7rem/1.4 monospace; letter-spacing: .13em; text-transform: uppercase; }
+  .eyebrow { margin-bottom: 1rem; opacity: .72; }
+  h1 { max-width: 15ch; font: 700 clamp(2rem, 7vw, 3.6rem)/1.02 Arial, sans-serif; letter-spacing: -.035em; }
+  .intro > p:last-child { max-width: 34rem; margin-top: 1.25rem; line-height: 1.65; }
+  section { scroll-margin-top: 2rem; }
+  h2 { margin-bottom: 1.1rem; }
+  .section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .entries { list-style: none; margin: 0; padding: 0; }
+  .entries > li { padding: 1.4rem 0 1.6rem; border-top: 1px solid hsla(275, 75%, 88%, .18); }
+  .entry-meta { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: .65rem; opacity: .64; }
+  h3 { font-size: 1.2rem; line-height: 1.35; letter-spacing: .01em; }
+  li p { max-width: 38rem; margin-top: .55rem; line-height: 1.65; }
+  .entry-links, .project-refs { display: flex; flex-wrap: wrap; gap: .55rem 1.25rem; margin-top: .85rem; }
+  .entry-links, .project-ref { font-size: .7rem; }
+  a { text-underline-offset: .22em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible { outline: 2px solid hsl(275, 90%, 88%); outline-offset: 4px; }
+  .spectrum { position: relative; height: 1px; margin: 4.5rem 0; background: linear-gradient(90deg, transparent, hsla(275, 75%, 88%, .45) 18%, hsla(275, 75%, 88%, .18) 75%, transparent); }
+  .spectrum i { position: absolute; bottom: -3px; width: 1px; height: 7px; background: hsl(275, 90%, 88%); box-shadow: 0 0 6px hsl(275, 90%, 72%); }
+  .spectrum i:nth-child(1) { left: 12%; height: 4px; }.spectrum i:nth-child(2) { left: 31%; }.spectrum i:nth-child(3) { left: 49%; height: 3px; }.spectrum i:nth-child(4) { left: 68%; height: 5px; }.spectrum i:nth-child(5) { left: 89%; height: 3px; }
+  @media (max-width: 34rem) { .ledger { padding-top: 8svh; }.spectrum { margin: 3.5rem 0; }.section-heading { align-items: flex-start; } }
+</style>
